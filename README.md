@@ -13,7 +13,7 @@ Targets are public practice apps: [Sauce Demo](https://www.saucedemo.com) for th
 | `tests/api` | Request context, each test owns its data, parallel-safe |
 | `evals/` | promptfoo suite for a small Claude-based support-reply function: code checks + LLM-as-judge |
 | `docs/flaky-story.md` | A flaky test I introduced on purpose, how I found the cause, and the fix |
-| `.github/workflows` | Runs on every push and PR plus nightly; HTML report with traces on GitHub Pages |
+| `.github/workflows` | Runs on pushes to main, every PR and nightly; 2 shards merged into one HTML report with traces, published to GitHub Pages |
 
 ## Run it
 ```bash
@@ -24,7 +24,7 @@ npm run evals          # needs ANTHROPIC_API_KEY
 npx playwright show-report
 ```
 
-Latest report: _link to GitHub Pages_
+Latest report (last run on main, including nightly): https://vryabko.github.io/playwright-ai-qa-demo/
 
 ## Why these choices
 _Fill in after building: why Playwright over Selenium here, why storageState, why promptfoo, what the judge model is and how you checked it._
