@@ -4,12 +4,14 @@ type SortOption = 'Name (A to Z)' | 'Name (Z to A)' | 'Price (low to high)' | 'P
 
 export class InventoryPage {
   readonly title: Locator;
+  readonly cartLink: Locator;
   readonly cartBadge: Locator;
   readonly sortSelect: Locator;
   readonly itemPrices: Locator;
 
   constructor(private readonly page: Page) {
     this.title = page.getByTestId('title');
+    this.cartLink = page.getByTestId('shopping-cart-link');
     this.cartBadge = page.getByTestId('shopping-cart-badge');
     this.sortSelect = page.getByTestId('product-sort-container');
     this.itemPrices = page.getByTestId('inventory-item-price');
@@ -17,6 +19,10 @@ export class InventoryPage {
 
   async open() {
     await this.page.goto('/inventory.html');
+  }
+
+  async openCart() {
+    await this.cartLink.click();
   }
 
   async sortBy(option: SortOption) {
