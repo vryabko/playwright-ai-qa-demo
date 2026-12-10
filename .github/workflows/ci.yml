@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 2 * * *'   # nightly, 06:17 Dubai
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test --shard=${{ matrix.shard }}/2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ matrix.shard }}
+          path: playwright-report
+          retention-days: 14
+  # TODO (Claude Code): merge shard reports (blob reporter) and publish to GitHub Pages.
+
+  evals:
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.ANTHROPIC_API_KEY != ''
+      - uses: actions/setup-node@v4
+        if: env.ANTHROPIC_API_KEY != ''
+        with: { node-version: 20, cache: npm }
+      - run: npm ci && npm run evals
+        if: env.ANTHROPIC_API_KEY != ''
+      - run: echo "No ANTHROPIC_API_KEY secret, evals skipped."
+        if: env.ANTHROPIC_API_KEY == ''
