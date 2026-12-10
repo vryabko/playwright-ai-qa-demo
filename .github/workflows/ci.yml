@@ -1,10 +1,14 @@
 name: ci
 on:
   push:
+    branches: [main]   # other branches run through their pull request
   pull_request:
   schedule:
     - cron: '17 2 * * *'   # nightly, 06:17 Dubai
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   tests:
@@ -14,13 +18,13 @@ jobs:
       matrix:
         shard: [1, 2]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps
       - run: npx playwright test --shard=${{ matrix.shard }}/2
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: report-${{ matrix.shard }}
@@ -33,11 +37,11 @@ jobs:
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.ANTHROPIC_API_KEY != ''
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: env.ANTHROPIC_API_KEY != ''
-        with: { node-version: 20, cache: npm }
+        with: { node-version: 22, cache: npm }
       - run: npm ci && npm run evals
         if: env.ANTHROPIC_API_KEY != ''
       - run: echo "No ANTHROPIC_API_KEY secret, evals skipped."
