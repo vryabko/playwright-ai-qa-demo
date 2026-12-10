@@ -6,7 +6,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   workers: process.env.CI ? 2 : undefined,
-  reporter: [['html', { open: 'never' }], ['list']],
+  // CI runs in shards: each shard writes a blob report, and the report job merges them into one HTML report.
+  reporter: process.env.CI ? [['blob'], ['list']] : [['html', { open: 'never' }], ['list']],
   use: {
     testIdAttribute: 'data-test',
     trace: 'on-first-retry',
