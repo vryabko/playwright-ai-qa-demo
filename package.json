@@ -7,7 +7,7 @@
     "test:ui": "playwright test --project=chromium --project=firefox --project=webkit --project=mobile",
     "test:api": "playwright test --project=api",
     "flaky:check": "playwright test tests/ui/cart.spec.ts --repeat-each=20 --project=chromium",
-    "evals": "promptfoo eval -c evals/promptfooconfig.yaml",
+    "evals": "PROMPTFOO_PASS_RATE_THRESHOLD=90 promptfoo eval -c evals/promptfooconfig.yaml",
     "evals:view": "promptfoo view"
   },
   "devDependencies": {

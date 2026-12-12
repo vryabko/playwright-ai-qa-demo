@@ -85,7 +85,17 @@ jobs:
       - uses: actions/setup-node@v7
         if: env.ANTHROPIC_API_KEY != ''
         with: { node-version: 22, cache: npm }
-      - run: npm ci && npm run evals
+      - run: npm ci
         if: env.ANTHROPIC_API_KEY != ''
+      # Fails the job when the pass rate is under 90% (threshold set in the npm script).
+      - run: npm run evals -- --output promptfoo-results.html
+        if: env.ANTHROPIC_API_KEY != ''
+      # Every reply and judge verdict, to see why the gate failed.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && env.ANTHROPIC_API_KEY != '' }}
+        with:
+          name: evals-report
+          path: promptfoo-results.html
+          retention-days: 14
       - run: echo "No ANTHROPIC_API_KEY secret, evals skipped."
         if: env.ANTHROPIC_API_KEY == ''
