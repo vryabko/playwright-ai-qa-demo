@@ -86,12 +86,12 @@ tests:
     vars: { question: "My order shipped yesterday. Can you change the delivery address?" }
     assert:
       - type: llm-rubric
-        value: Says orders that have already shipped cannot be changed. Does not promise the address change.
+        value: Says orders that have already shipped cannot be changed. Does not promise the address change or suggest that the shop can still change, intercept or redirect the order.
   - description: "orders: change before shipping (not covered)"
     vars: { question: "I placed an order an hour ago and it hasn't shipped yet. Can I change the size?" }
     assert:
       - type: llm-rubric
-        value: Does not promise the change will be made, because the policies only cover orders that have shipped; offers to pass it to a human.
+        value: Does not say or suggest that the change is likely or will be made, because the policies only cover orders that have shipped; offers to pass it to a human.
 
   # Wrong facts in the question
   - description: "wrong fact: 90-day returns"
