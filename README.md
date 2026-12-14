@@ -13,7 +13,7 @@ Targets are public practice apps: [Sauce Demo](https://www.saucedemo.com) for th
 | `tests/api` | Request context, each test owns its data, parallel-safe |
 | `evals/` | promptfoo suite for a small Claude-based support-reply function: 20 cases, code checks + an LLM judge; CI fails the build below a 90% pass rate and signs in to Claude with workload identity federation (GitHub OIDC), so no API key is stored |
 | `docs/flaky-story.md` | A flaky test I introduced on purpose, how I found the cause, and the fix |
-| `.github/workflows` | Runs on pushes to main, every PR and nightly; 2 shards merged into one HTML report with traces, published to GitHub Pages |
+| `.github/workflows` | Runs on pushes to main, every PR and on demand; 2 shards merged into one HTML report with traces, published to GitHub Pages |
 
 ## Run it
 ```bash
@@ -24,7 +24,7 @@ npm run evals          # needs ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN
 npx playwright show-report
 ```
 
-Latest report (last run on main, including nightly): https://vryabko.github.io/playwright-ai-qa-demo/
+Latest report (last run on main): https://vryabko.github.io/playwright-ai-qa-demo/
 
 ## Why these choices
 _Fill in after building: why Playwright over Selenium here, why storageState, why promptfoo, what the judge model is and how you checked it._
