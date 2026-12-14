@@ -20,4 +20,19 @@ test('locked out user sees a clear error', async ({ page }) => {
   await expect(login.error).toContainText('locked out');
 });
 
-// TODO: wrong password, empty fields.
+// One test per bad input; the error text is what Sauce Demo shows today.
+const badLogins = [
+  { name: 'wrong password', user: 'standard_user', pass: 'wrong_password', error: 'Username and password do not match' },
+  { name: 'empty username', user: '', pass: '', error: 'Username is required' },
+  { name: 'empty password', user: 'standard_user', pass: '', error: 'Password is required' },
+];
+
+for (const { name, user, pass, error } of badLogins) {
+  test(`${name} shows an error and stays on the login page`, async ({ page }) => {
+    const login = new LoginPage(page);
+    await login.open();
+    await login.signIn(user, pass);
+    await expect(login.error).toContainText(error);
+    await expect(login.submit).toBeVisible();
+  });
+}

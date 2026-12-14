@@ -4,9 +4,17 @@ export class CartPage {
   readonly itemNames: Locator;
   readonly checkoutButton: Locator;
 
-  constructor(page: Page) {
+  constructor(private readonly page: Page) {
     this.itemNames = page.getByTestId('inventory-item-name');
     this.checkoutButton = page.getByTestId('checkout');
+  }
+
+  async remove(productName: string) {
+    await this.page
+      .getByTestId('inventory-item')
+      .filter({ hasText: productName })
+      .getByRole('button', { name: 'Remove' })
+      .click();
   }
 
   async checkout() {
