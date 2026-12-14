@@ -21,7 +21,8 @@ test('remove an item from the cart', async ({ page }) => {
   await expect(inventory.cartBadge).toBeHidden();
 });
 
-// The flaky-test story (docs/flaky-story.md). Sauce Demo slows down this user's login on purpose.
+// The flaky-test story (docs/flaky-story.md). For this user, Sauce Demo freezes the browser for
+// 5 seconds while it draws the products page.
 test.describe('performance_glitch_user', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -30,9 +31,10 @@ test.describe('performance_glitch_user', () => {
     const inventory = new InventoryPage(page);
     await login.open();
     await login.signIn('performance_glitch_user', 'secret_sauce');
-    await page.waitForTimeout(5000); // this user's login is slow, give it 5 seconds
-    expect(await inventory.title.isVisible()).toBe(true);
+    // Wait for the page itself, not for a guessed time. The default 5 s timeout is shorter than
+    // the freeze plus drawing time (about 5.07 s in Chromium), so this check gets 10 s.
+    await expect(inventory.title).toBeVisible({ timeout: 10_000 });
     await inventory.addToCart('Sauce Labs Backpack');
-    expect(await inventory.cartBadge.isVisible()).toBe(true);
+    await expect(inventory.cartBadge).toHaveText('1');
   });
 });
