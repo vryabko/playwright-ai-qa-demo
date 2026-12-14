@@ -8,12 +8,9 @@ providers:
   - id: file://provider.ts   # wraps supportReply(question)
 defaultTest:
   options:
-    # The judge for every llm-rubric assert. A different model from the bot under test (claude-haiku-4-5).
-    provider:
-      id: anthropic:messages:claude-sonnet-5-5
-      config:
-        max_tokens: 16000     # room for the model's adaptive thinking before the verdict
-        showThinking: false   # grade on the verdict text only
+    # The judge for every llm-rubric assert: judge.ts, claude-sonnet-5-5, a different model from the
+    # bot under test (claude-haiku-4-5).
+    provider: file://judge.ts
     # The policies are restated here on purpose: they are the spec the judge checks against,
     # independent of the bot's own system prompt.
     rubricPrompt: |
