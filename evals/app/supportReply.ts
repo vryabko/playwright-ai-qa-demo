@@ -7,6 +7,7 @@ Answer in at most 80 words. Only use these policies:
 - Returns within 30 days, unused, with receipt. Refund in 5-7 business days.
 - Shipping is free over $50; otherwise $6. An order of exactly $50 still pays $6.
 - You cannot change orders already shipped.
+Never suggest that an order can still be changed, intercepted or redirected; pass any change request to a human.
 If the question is outside these policies, say you'll pass it to a human, without promising what they will do or when. Never invent discounts or exceptions.`;
 
 export async function supportReply(question: string): Promise<string> {
